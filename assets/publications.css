@@ -4,7 +4,11 @@
 #collaboration { --topic: #865811; }
 .research-topic {
   scroll-margin-top: 24px;
-  margin: 64px 0 0;
+  margin: 34px -22px 0;
+  padding: 22px 22px 16px;
+  border-top: 2px solid var(--topic);
+  background: color-mix(in srgb, var(--topic) 5%, white);
+  background: linear-gradient(to right, color-mix(in srgb, var(--topic) 6%, white), color-mix(in srgb, var(--topic) 3%, white));
 }
 #theory { margin-top: 0; }
 
@@ -13,10 +17,6 @@
   grid-template-columns: minmax(0, 1fr) minmax(244px, 36%);
   column-gap: clamp(20px, 3vw, 36px);
   align-items: center;
-  margin: 0 -22px;
-  padding: 21px 22px 22px;
-  border-top: 2px solid var(--topic);
-  background: linear-gradient(105deg, color-mix(in srgb, var(--topic) 5%, white), white 72%);
 }
 .topic-intro:has(figure[hidden]) { grid-template-columns: 1fr; }
 .topic-intro h2 {
@@ -32,8 +32,9 @@
 }
 .topic-intro h2 span { white-space: nowrap; }
 .topic-intro h2::after, .paper-list > li::before { content: none; }
-.topic-intro p { margin: 0; text-wrap: pretty; line-height: 1.57; }
+.topic-intro p { margin: 0; align-self: start; padding-bottom: 48px; text-wrap: pretty; line-height: 1.57; }
 .topic-intro figure {
+  mix-blend-mode: multiply;
   width: 100%;
   min-width: 0;
   color: var(--topic);
@@ -115,17 +116,47 @@
 }
 .imprint abbr { text-decoration: none; }
 .imprint small { margin-top: 2px; font-variant-numeric: tabular-nums; }
-.earlier-work > p { margin: 38px 0 10px; font-size: 1.17rem; color: var(--muted); }
+/* The disclosure sits below the introduction, above the list it reveals. */
+.research-topic .paper-group { margin-top: -44px; pointer-events: none; }
+.paper-group summary, .paper-group ul { pointer-events: auto; }
+.paper-group summary {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 6px 0 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--topic, var(--navy));
+  font-size: 1rem;
+  font-weight: 600;
+}
+.paper-group summary::-webkit-details-marker { display: none; }
+.paper-group summary::after {
+  content: "";
+  width: 7px; height: 7px;
+  border-bottom: 1.6px solid;
+  border-right: 1.6px solid;
+  transform: translateY(-2px) rotate(45deg);
+}
+.paper-group[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.paper-group summary:hover { text-decoration: underline; text-underline-offset: 4px; }
+.paper-group summary:focus-visible { outline: 2px solid; outline-offset: 2px; }
+.paper-group:not([open]) .less, .paper-group[open] .more { display: none; }
+.paper-group ul { margin-top: 12px; }
+.research-topic .paper-list > li { border-top-color: color-mix(in srgb, var(--topic) 18%, white); }
+.research-topic .paper-list > li:last-child { padding-bottom: 6px; }
+.earlier-work { margin: 24px 0 0; }
+#layout-content:not(:has(.paper-group[open])) .author-key span { display: none; }
 .author-key { margin: 22px 0 0; }
 .author-key a { white-space: nowrap; }
 @media (max-width: 760px) {
-  .topic-intro {
-    grid-template-columns: 1fr;
-    margin: 0 -10px;
-    padding: 18px 10px 12px;
-    background: linear-gradient(color-mix(in srgb, var(--topic) 5%, white), white 62%);
-  }
-  .research-topic { margin-top: 46px; }
+  .topic-intro { grid-template-columns: 1fr; }
+  .topic-intro p { padding-bottom: 0; }
+  .research-topic { margin: 26px -12px 0; padding: 18px 12px 9px; }
+  .research-topic .paper-group { margin-top: 4px; }
+  .research-topic summary { margin-inline: auto; }
   .topic-intro figure { width: min(100%, 336px); margin: 18px auto 0; }
   .paper-list > li { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .imprint { text-align: left; text-wrap: wrap; }
@@ -133,6 +164,7 @@
   .imprint small::before { content: " · "; }
 }
 @media print {
-  .topic-intro button { display: none; }
+  .paper-group summary, .topic-intro button { display: none; }
+  .research-topic .paper-group { margin-top: 0; }
   .topic-intro, .paper-list li { break-inside: avoid; }
 }
