@@ -400,6 +400,27 @@ li p { margin-bottom: 0.42em; }
   line-height: 1.55;
 }
 
+#toptitle + .slide-list { margin-top: -16px; }
+.slide-list > li:first-child { border-top: 0; }
+.slide-list > li > a {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: start;
+  font-size: 1.13rem;
+  line-height: 1.42;
+  text-decoration: none;
+}
+.slide-list a:is(:hover, :focus-visible) .paper-title {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+.slide-list a:is(:hover, :focus-visible) .date {
+  background: var(--navy);
+  color: var(--surface);
+}
+
 .record-list,
 .course-list {
   margin: 0;
