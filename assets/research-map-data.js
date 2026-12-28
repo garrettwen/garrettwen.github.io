@@ -21,7 +21,7 @@ export default {
       "color": "#ac4532",
       "name": "AI Safety|AI 安全",
       "q": "How can we tell where a text came from?|我们如何判断文本的来源？",
-      "txt": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?\n\nWhat can we reliably infer about the role of AI in a document, especially when people and AI write together?|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？\n\n我们能从一篇文档中可靠地推断出 AI 参与创作的哪些信息，尤其是在人与 AI 共同写作时？",
+      "txt": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?\n\nWhat can we reliably infer about the role of AI in a document, especially when people and AI write together? OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？\n\n我们能从一篇文档中可靠地推断出 AI 参与创作的哪些信息，尤其是在人与 AI 共同写作时？我们研发的 textGrain 已由 OpenAI 用于欧盟范围内符合条件的 ChatGPT 和 Codex 文本输出。",
       "ids": [
         "grain",
         "collisions",
