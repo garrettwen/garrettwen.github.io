@@ -20,14 +20,14 @@ export default {
     {
       "color": "#ac4532",
       "name": "AI Safety|AI 安全",
-      "q": "How can we tell where a text came from?|我们如何判断文本的来源？",
-      "txt": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?\n\nI study the trade-off between detectability and diversity in text watermarking. OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？\n\n我研究文本水印的可检测性与生成多样性之间的权衡。我们研发的 textGrain 已由 OpenAI 用于欧盟范围内符合条件的 ChatGPT 和 Codex 文本输出。",
+      "q": "What can we reliably infer about the role of AI in a document?|对于 AI 在文档写作中的参与，我们能可靠地推断出什么？",
+      "txt": "As AI systems become more capable and more widely deployed, how can we identify and mitigate the risks they pose?\n\nOne question I study is how to trace the origins of digital content. What can we reliably infer about the role of AI in a document, especially when people and AI write together?|随着 AI 系统的能力增强、应用范围扩大，我们怎样识别并降低它们带来的风险？\n\n我研究的一个问题是如何追溯数字内容的来源。我们能从一篇文档中可靠地推断出 AI 参与创作的哪些信息，尤其是在人与 AI 共同写作时？",
       "ids": [
         "grain",
         "collisions",
         "hybrid"
       ],
-      "brief": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？"
+      "brief": "As AI systems become more capable and more widely deployed, how can we identify and mitigate the risks they pose?|随着 AI 系统的能力增强、应用范围扩大，我们怎样识别并降低它们带来的风险？"
     },
     {
       "color": "#926018",
