@@ -148,9 +148,14 @@
 .research-topic .paper-list > li { border-top-color: color-mix(in srgb, var(--topic) 18%, white); }
 .research-topic .paper-list > li:last-child { padding-bottom: 6px; }
 .earlier-work { margin: 24px 0 0; }
-#layout-content:not(:has(.paper-group[open])) .author-key span { display: none; }
-.author-key { margin: 22px 0 0; }
+#layout-content #toptitle { margin-bottom: 16px; }
+.author-key { margin: 0 0 25px; color: #485565; font-size: .98rem; line-height: 1.5; }
+.author-key strong { color: var(--navy-deep); margin-right: .65em; }
+.author-key sup { font-weight: 700; font-size: .93em; line-height: 0; vertical-align: .12em; color: var(--navy); }
 .author-key a { white-space: nowrap; }
+@media (max-width: 650px) {
+  .author-key strong { display: block; }
+}
 @media (max-width: 760px) {
   .topic-intro { grid-template-columns: 1fr; }
   .topic-intro p { padding-bottom: 0; }
