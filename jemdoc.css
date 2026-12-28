@@ -654,27 +654,45 @@ li p { margin-bottom: 0.42em; }
 
 
 /* The same disclosure appears on Main and Publications. */
-.with-map { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.with-map {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+}
 .map-toggle:not([hidden]) {
+  -webkit-appearance: none;
+  appearance: none;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 15px;
+  gap: 12px;
   min-height: 44px;
-  border-radius: 6px;
-  border: 1px solid #b8c9dc;
-  color: var(--navy-deep);
-  background: #f6f9fc;
-  font: 600 15px/1.3 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  font: 500 1.18rem/1.25 Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+  color: var(--navy);
   cursor: pointer;
-  scroll-margin: 18px;
+  scroll-margin-top: 22px;
 }
-.map-toggle:hover, .map-toggle[aria-expanded="true"] { background: #ebf2fa; border-color: #819fbf; }
-.map-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
-.map-toggle .map-arrow { margin-left: 5px; }
+.map-toggle .map-arrow {
+  border: 1px solid #a0b3c8;
+  border-radius: 50%;
+  transition: transform 200ms ease, background-color 160ms ease, color 160ms ease;
+}
 .map-toggle[aria-expanded="true"] .map-arrow { transform: rotate(180deg); }
-#research-map:not([hidden]) { margin: 22px 0 32px; }
-#toptitle.with-map + #research-map:not([hidden]) { margin-top: -20px; }
+.map-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 4px; }
+.map-toggle:is(:hover, :focus-visible, [aria-expanded="true"]) .map-arrow {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+#research-map:not([hidden]) { margin: 14px 0 32px; scroll-margin-top: 80px; }
+#toptitle.with-map + #research-map:not([hidden]) { margin-top: -14px; scroll-margin-top: 110px; }
 @media print { .map-toggle:not([hidden]), #research-map:not([hidden]) { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {

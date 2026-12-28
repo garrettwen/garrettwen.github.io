@@ -4,26 +4,21 @@ const trigger = document.querySelector('.map-toggle');
 const host = document.getElementById('research-map');
 const root = host.attachShadow({mode:'open'});
 const $ = id => root.getElementById(id);
-const T = data.topics, W = data.works, featured = data.selected;
-let zh=false, list=false, sel='', compact=false;
+const T = data.topics, W = data.works;
+let sel='', compact=false;
 root.innerHTML=`<div id="surface" lang="en">
- <div class="bar">
-  <div id="key" class="key"></div>
-  <div class="tools"><div id="modes"></div><button id="lang">中文</button></div>
- </div>
  <div id="map">
   <div id="field"><svg id="wires" preserveAspectRatio="none" aria-hidden="true"></svg><div id="plot"></div></div>
   <div id="earlier"></div>
   <p id="note"></p>
  </div>
- <div id="list" hidden><input id="find" type="search"><div id="entries"></div></div>
  <dialog id="reader" aria-labelledby="heading"><div id="details"></div></dialog>
 </div>`;
 const css=document.createElement('link');
 css.rel='stylesheet';
-css.href=new URL('./research-map.css',import.meta.url).href;
+css.href=new URL('./research-map.css?v=20261228b',import.meta.url).href;
 root.prepend(css);
-const L=x=>x.split('|')[+zh]||x.split('|')[0],e=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),esc=x=>e(L(x)),hub=k=>/^g\d$/.test(k),n=k=>hub(k)?Number(k[1]):W[k].g,name=k=>esc(hub(k)?T[n(k)].name:W[k].name);
+const L=x=>x.split('|')[0],e=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),esc=x=>e(L(x)),hub=k=>/^g\d$/.test(k),n=k=>hub(k)?Number(k[1]):W[k].g,name=k=>esc(hub(k)?T[n(k)].name:W[k].name);
 const link=(s,u,c='')=>'<a class="'+c+'" href="'+e(u)+'" rel="noopener" target="_blank">'+esc(s)+'</a>';
 const wide={
  g0:[530,161,'up'],transfer:[287,46,'left'],spins:[238,183,'left'],
@@ -47,7 +42,7 @@ for(let [i,j] of [[0,1],[0,2],[1,2]]){
 }
 svg+='</defs><polygon points="'+[pos.g0,pos.g1,pos.g2].map(a=>a.slice(0,2).join(',')).join(' ')+'" fill="#4d7097" opacity=".035"/>'+edges;
 $('plot').innerHTML=Object.entries(pos).map(([k,[x,y,dir='down']])=>{
- const major=hub(k),type=major?'topic':featured.includes(k)?'feature':'work',c=colors[n(k)]
+ const major=hub(k),type=major?'topic':'work',c=colors[n(k)]
  let label=name(k)
  if(!major){
   const en={
@@ -61,15 +56,10 @@ $('plot').innerHTML=Object.entries(pos).map(([k,[x,y,dir='down']])=>{
   collisions:'Watermark Detection<br>with Repetition',
   after:'AI-Generated<br>Research Questions',
   rank:'Author Rankings<br>&amp; Citations'}
-  const cn={transfer:'超参数迁移的<br>理论基础',spins:'动力学<br>平均场理论',grain:'textGrain：<br>OpenAI 文本水印',prize:'最佳论文<br>评选机制',features:'ERM 的<br>非普适性'}
-  label=zh?(m&&cn[k]||label):en[k]
-  if(zh&&k==='feedback')label='反馈下的<br>统计推断'
-  if(zh&&k==='grain')label=m?'textGrain：<br>OpenAI<br>文本水印':'textGrain：<br>OpenAI 文本水印'
-  if(zh&&k==='rank'&&!m)label='作者排序与<br>论文引用'
+  label=en[k]||label
  }
- if(!zh&&k==='g0')label='AI Theory &amp;<br>High-Dimensional Probability'
- if(!zh&&k==='g2')label=m?'Mechanism<br>Design &amp; Human–AI<br>Collaboration':'Mechanism Design<br>&amp; Human–AI Collaboration'
- if(zh&&m&&k==='g2')label='机制设计与<br>人机协作'
+ if(k==='g0')label='AI Theory &amp;<br>High-Dimensional Probability'
+ if(k==='g2')label=m?'Mechanism<br>Design &amp; Human–AI<br>Collaboration':'Mechanism Design<br>&amp; Human–AI Collaboration'
  if(!major){
    let [a,b]=pos['g'+n(k)];
    const ht=m?{
@@ -84,7 +74,7 @@ $('plot').innerHTML=Object.entries(pos).map(([k,[x,y,dir='down']])=>{
 }).join('')
 $('wires').innerHTML=svg;
  const mini=(k,label)=>'<button class="node inline" data-id="'+k+'" aria-haspopup="dialog" aria-label="'+name(k)+' · '+esc(W[k].tag)+'" style="--c:'+T[n(k)].color+'"><i class="pin"></i><span class="label">'+label+'</span></button>'
- $('plot').insertAdjacentHTML('beforeend','<div class="versions">'+mini('iclr','ICLR 2027')+mini('hild','HiLD 2026')+'</div>')
+ $('plot').insertAdjacentHTML('beforeend','<div class="versions">'+link('Full paper',W.transfer.link,'full-paper')+mini('iclr','ICLR 2027')+mini('hild','HiLD 2026')+'</div>')
  $('earlier').innerHTML='<span>'+L('Earlier work|早期工作')+'</span>'+mini('periodic',L('PeriodicSketch|周期性事件检测'))+mini('bloom',name('bloom'))
 
 }
@@ -93,21 +83,14 @@ let g=k?n(k):-1
 for(let b of root.querySelectorAll('.node')){let id=b.dataset.id;b.classList.toggle('faint',!!k&&n(id)!==g);b.classList.toggle('hot',id===k)}
 for(let a of $('wires').children){let id=a.dataset.id;a.classList.toggle('hot',!!k&&!!id&&(id===k||hub(k)&&n(id)===g));a.classList.toggle('quiet',!!k&&(!id||n(id)!==g))}
 }
-function entry(k,full){
-let w=W[k],f=featured.includes(k)
-return '<button data-id="'+k+'" class="entry"><em class="'+(f?'sel':'')+'">'+(full?w.ref:(f?'●':'·'))+'</em><span>'+(full?e(w.title):name(k))+'<small>'+(full?e(w.authors)+' · '+esc(w.tag):esc(w.q))+'</small></span></button>'}
-function search(){
-const q=$('find').value.trim().toLowerCase()
-$('entries').innerHTML=T.map((g,i)=>{
-let ids=g.ids.filter(k=>([W[k].ref,W[k].title,W[k].authors,W[k].name,W[k].tag,W[k].contributors||''].join(' ')+' '+g.name).toLowerCase().includes(q))
-return ids.length?'<section style="--wine:'+g.color+'"><h3>'+name('g'+i)+'</h3>'+ids.map(k=>entry(k,true)).join('')+'</section>':''
-}).join('')||'<p>'+L('No matches|没有匹配的论文')+'</p>'
+function entry(k){
+ return '<button data-id="'+k+'" class="entry"><span>'+name(k)+'<small>'+esc(W[k].q)+'</small></span></button>'
 }
 function show(k){clearTip();
  sel=k;let g=T[n(k)],w=W[k],h=hub(k);
  let html='<div class="paneltop"><button class="back" '+(h?'data-close':'data-id="g'+n(k)+'"')+'>← '+(h?L('Research map|研究地图'):esc(g.name))+'</button><button class="x" data-close aria-label="'+L('Close|关闭')+'">×</button></div>'
- if(h)html+='<h2 id="heading">'+name(k)+'</h2><p>'+esc(g.txt)+'</p>'+g.ids.map(id=>entry(id,false)).join('')
- else html+='<div class="k">'+name(k)+'　·　'+esc(w.tag)+'</div><h2 id="heading">'+esc(w.q)+'</h2><p>'+esc(w.txt)+'</p><div class="pub"><strong>'+e(w.title)+'</strong><small>'+(k==='after'?L('Core team: |核心团队：')+e(w.authors.replace('Core team: ',''))+'<br>'+L('Contributors: |贡献者：')+e(w.contributors):e(w.authors))+'</small><div class="act">'+link(k==='after'?'Read article ↗|阅读文章 ↗':k==='transfer'?'Full paper ↗|完整稿 ↗':'Read paper ↗|阅读论文 ↗',w.link)+(w.more||[]).map(m=>link(m[+zh]+' ↗',m[2])).join('')+'</div></div>'
+ if(h)html+='<h2 id="heading">'+name(k)+'</h2><p>'+esc(g.txt)+'</p>'+g.ids.map(entry).join('')
+ else html+='<div class="k">'+name(k)+'　·　'+esc(w.tag)+'</div><h2 id="heading">'+esc(w.q)+'</h2><p>'+esc(w.txt)+'</p><div class="pub"><strong>'+e(w.title)+'</strong><small>'+(k==='after'?L('Core team: |核心团队：')+e(w.authors.replace('Core team: ',''))+'<br>'+L('Contributors: |贡献者：')+e(w.contributors):e(w.authors))+'</small><div class="act">'+link(k==='after'?'Read article ↗|阅读文章 ↗':k==='transfer'?'Full paper ↗|完整稿 ↗':'Read paper ↗|阅读论文 ↗',w.link)+(w.more||[]).map(m=>link(m[0]+' ↗',m[2])).join('')+'</div></div>'
  $('reader').style.setProperty('--wine',g.color);$('details').innerHTML=html;if(!$('reader').open)$('reader').showModal();$('reader').scrollTop=0;$('details').querySelector('.x').focus({preventScroll:true});focusOn(k)
 }
 const tip=document.createElement('aside')
@@ -121,17 +104,17 @@ function clearTip(){
 function leave(){clearTimeout(delay);clearTimeout(exitTimer);exitTimer=setTimeout(clearTip,70)}
 function preview(b,ms,target){
  clearTimeout(exitTimer)
- if(sel||list||$('reader').open)return;
+ if(sel||$('reader').open)return;
  if(owner===b&&!tip.hidden)return;
  clearTip()
  const k=b.dataset.id;owner=b;focusOn(k);if(hub(k))return;const v=W[k];
  delay=setTimeout(()=>{
- if(sel||owner!==b||!b.isConnected||list)return
+ if(sel||owner!==b||!b.isConnected)return
  tip.innerHTML='<strong>'+name(k)+'</strong><span>'+esc(v.brief)+'</span>'
  tip.style.setProperty('--accent',T[n(k)].color)
  tip.hidden=false;b.setAttribute('aria-describedby','tip')
  let r=b.querySelector('.label').getBoundingClientRect(),p=b.querySelector('.pin').getBoundingClientRect()
- const t=target==='label'?r:p,mid=(t.left+t.right)/2
+ const t=target==='label'||!p.width?r:p,mid=(t.left+t.right)/2
  const w=tip.offsetWidth,h=tip.offsetHeight,clamp=(x,l,u)=>Math.max(l,Math.min(x,u))
  const x=clamp(mid-w/2,10,document.documentElement.clientWidth-w-10)
  const obstacles=[...root.querySelectorAll('.node .label,.node .pin')].map(el=>[el.getBoundingClientRect(),b.contains(el)])
@@ -165,15 +148,8 @@ window.addEventListener('resize',clearTip);window.addEventListener('scroll',clea
 
 function render(){
  clearTip()
- $('surface').lang=zh?'zh':'en';
- $('lang').textContent=zh?'English':'中文'
- $('modes').innerHTML=['Map|地图','Index|索引'].map((v,i)=>'<button data-tab="'+i+'" aria-pressed="'+(i===+list)+'">'+L(v)+'</button>').join('')
- $('key').innerHTML='<span><i class="picked"></i>'+L('Selected work|代表作')+'</span><span><i></i>'+L('Other work|其他工作')+'</span>'
  $('note').textContent=matchMedia('(hover: hover)').matches?L('Hover over a paper for a summary. Click for details.|悬停查看论文简介，点击阅读详情。'):L('Tap a paper for details.|点选论文查看详情。')
- $('map').hidden=list; $('list').hidden=!list
- $('find').placeholder=L('Search by title, author, venue or CV number|搜索题目、作者、会刊或 CV 编号')
- $('find').setAttribute('aria-label',$('find').placeholder)
- if(list)search();else graph()
+ graph()
 }
 root.addEventListener('click',ev=>{
  const el=ev.target.closest('button');
@@ -181,11 +157,8 @@ root.addEventListener('click',ev=>{
  if(!el)return
  if(el.dataset.id)show(el.dataset.id)
  else if(el.hasAttribute('data-close'))$('reader').close()
- else if(el.id==='lang'){zh=!zh;render()}
- else if(el.dataset.tab!=null){list=el.dataset.tab==='1';render();$('modes').querySelector('[aria-pressed=true]').focus({preventScroll:true});if(list)$('find').focus({preventScroll:true})}
 })
 $('reader').onclose=()=>{sel='';focusOn('')}
-$('find').oninput=search
 
 function resize(){
  if(host.hidden)return
@@ -193,7 +166,7 @@ function resize(){
  if(narrow!==compact){
   compact=narrow
   $('surface').classList.toggle('compact',compact)
-  if(!list)graph()
+  graph()
  }
 }
 new ResizeObserver(resize).observe(host)
@@ -214,7 +187,7 @@ function toggle(){
 }
 trigger.addEventListener('click',toggle)
 root.addEventListener('keydown',ev=>{
- if(ev.key==='Escape'&&!$('reader').open && !$('find').value){
+ if(ev.key==='Escape'&&!$('reader').open){
   toggle();trigger.focus({preventScroll:true})
  }
 })
