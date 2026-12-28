@@ -16,7 +16,7 @@ root.innerHTML=`<div id="surface" lang="en">
 </div>`;
 const css=document.createElement('link');
 css.rel='stylesheet';
-css.href=new URL('./research-map.css?v=20261228b',import.meta.url).href;
+css.href=new URL('./research-map.css?v=20261228c',import.meta.url).href;
 root.prepend(css);
 const L=x=>x.split('|')[0],e=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),esc=x=>e(L(x)),hub=k=>/^g\d$/.test(k),n=k=>hub(k)?Number(k[1]):W[k].g,name=k=>esc(hub(k)?T[n(k)].name:W[k].name);
 const link=(s,u,c='')=>'<a class="'+c+'" href="'+e(u)+'" rel="noopener" target="_blank">'+esc(s)+'</a>';
@@ -42,7 +42,7 @@ for(let [i,j] of [[0,1],[0,2],[1,2]]){
 }
 svg+='</defs><polygon points="'+[pos.g0,pos.g1,pos.g2].map(a=>a.slice(0,2).join(',')).join(' ')+'" fill="#4d7097" opacity=".035"/>'+edges;
 $('plot').innerHTML=Object.entries(pos).map(([k,[x,y,dir='down']])=>{
- const major=hub(k),type=major?'topic':'work',c=colors[n(k)]
+ const major=hub(k),type=major?'topic':data.selected.includes(k)?'work feature':'work',c=colors[n(k)]
  let label=name(k)
  if(!major){
   const en={
@@ -80,7 +80,7 @@ $('wires').innerHTML=svg;
 }
 function focusOn(k){
 let g=k?n(k):-1
-for(let b of root.querySelectorAll('.node')){let id=b.dataset.id;b.classList.toggle('faint',!!k&&n(id)!==g);b.classList.toggle('hot',id===k)}
+for(const b of root.querySelectorAll('.node'))b.classList.toggle('hot',b.dataset.id===k)
 for(let a of $('wires').children){let id=a.dataset.id;a.classList.toggle('hot',!!k&&!!id&&(id===k||hub(k)&&n(id)===g));a.classList.toggle('quiet',!!k&&(!id||n(id)!==g))}
 }
 function entry(k){
