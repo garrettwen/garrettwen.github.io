@@ -1,4 +1,4 @@
-import data from './research-map-data.js';
+import data from './research-map-data.js?v=20261228e';
 
 const trigger = document.querySelector('.map-toggle');
 const host = document.getElementById('research-map');

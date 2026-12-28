@@ -9,9 +9,11 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="jemdoc.css?v=20261228b">
+  <link rel="stylesheet" href="assets/publications.css?v=20261228e">
+  <script type="module" src="assets/topic-figures.js?v=20261228e"></script>
   <title>Publications — Garrett G. Wen</title>
   <link rel="preload" href="assets/research-map.css?v=20261228c" as="style">
-  <script type="module" src="assets/research-map.js?v=20261228d"></script>
+  <script type="module" src="assets/research-map.js?v=20261228e"></script>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -53,140 +55,175 @@
       </button>
     </div>
     <div id="research-map" role="region" aria-label="Research map"></div>
-    <p>
-      See also my
-      <a href="https://scholar.google.com/citations?user=B0SGjmwAAAAJ&amp;hl=en">Google Scholar profile</a>.
-      <sup>*</sup> denotes equal contribution; in the TKDE paper, the two co-first authors are listed with Gang Wen first.
-      <sup>**</sup> denotes alphabetical order.
+    <section id="theory" class="research-topic" aria-labelledby="theory-heading">
+      <div class="topic-intro">
+        <div>
+          <h2 id="theory-heading">AI Theory &amp; <span>High-Dimensional</span> Probability</h2>
+          <p>Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns? I use high-dimensional probability and statistics to study learning mechanisms that we can miss if we hold the dimension fixed or take the infinite-width limit first.</p>
+        </div>
+        <figure hidden>
+          <svg viewBox="0 0 280 184" role="img" aria-label="The loss-minimizing learning rate stays close across four compute budgets in a noiseless online SGD example (Figure 1c)."></svg>
+          <figcaption>Hyperparameter transfer<button type="button" aria-label="Pause animation"></button></figcaption>
+        </figure>
+      </div>
+      <ul class="paper-list">
+        <li id="paper-transfer">
+          <p>
+            <a href="https://arxiv.org/abs/2612.01449">On fast hyperparameter transfer across width and training horizon</a>
+            <span class="byline"><b>G. G. Wen</b>, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.</span>
+            <span class="paper-notes"><a href="https://arxiv.org/abs/2612.01449">Full paper</a> &middot; <a href="https://openreview.net/forum?id=Evc3M1OkuC">Partial version accepted at ICLR 2027</a></span>
+          </p>
+          <div class="imprint">Preprint · 2026<small>arXiv:2612.01449</small></div>
+        </li>
+        <li id="paper-iclr">
+          <p>
+            <a href="https://openreview.net/forum?id=Evc3M1OkuC">On fast hyperparameter transfer under fixed and diverging time horizons</a>
+            <span class="byline"><b>G. Wen</b>, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.</span>
+            <span class="paper-notes"><a href="https://arxiv.org/abs/2612.01449">Full version</a></span>
+          </p>
+          <div class="imprint"><abbr title="International Conference on Learning Representations">ICLR</abbr> · 2027<small>Accepted</small></div>
+        </li>
+        <li id="paper-hild">
+          <p>
+            <a href="https://openreview.net/forum?id=WMHm9bkItE">Fast Learning Rate Transfer for Gradient Descent in Sketched Linear Regression</a>
+            <span class="byline"><b>G. Wen</b>, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.</span>
+            <span class="paper-notes">Preliminary version of <em>On fast hyperparameter transfer across width and training horizon</em>.</span>
+          </p>
+          <div class="imprint"><abbr title="ICML Workshop on High-Dimensional Learning Dynamics">ICML HiLD</abbr> · 2026<small>Spotlight</small></div>
+        </li>
+        <li id="paper-spins">
+          <p>
+            <a href="https://arxiv.org/abs/2607.10102">Dynamical mean-field limit and replica-symmetric free energy for the orthogonally-invariant SK model</a>
+            <span class="byline">Z. Fan<sup>**</sup>, T. Misiakiewicz<sup>**</sup>, L. Wang<sup>**</sup>, <b>G. G. Wen</b><sup>**</sup>.</span>
+            <span class="paper-notes">arXiv:2607.10102</span>
+          </p>
+          <div class="imprint">The Annals of Probability<small>Submitted · 2026</small></div>
+        </li>
+        <li id="paper-features">
+          <p>
+            <a href="https://arxiv.org/abs/2512.03325">When does Gaussian equivalence fail and how to fix it: Non-universal behavior of random features with quadratic scaling</a>
+            <span class="byline"><b>G. G. Wen</b>, H. Hu, Y. M. Lu, Z. Fan, T. Misiakiewicz.</span>
+            <span class="paper-notes">arXiv:2512.03325</span>
+          </p>
+          <div class="imprint">Mathematical Statistics and Learning<small>Submitted · 2025</small></div>
+        </li>
+        <li id="paper-ellipsoids">
+          <p>
+            <a href="https://arxiv.org/abs/2608.10184">The sharp SAT/UNSAT phase transition in random ellipsoid fitting</a>
+            <span class="byline">T. Misiakiewicz<sup>**</sup>, <b>G. G. Wen</b><sup>**</sup>.</span>
+            <span class="paper-notes">arXiv:2608.10184</span>
+          </p>
+          <div class="imprint">The Annals of Probability<small>Submitted · 2026</small></div>
+        </li>
+        <li id="paper-feedback">
+          <p>
+            <a class="paper-title" href="https://arxiv.org/abs/2611.00438">Inference under Performativity: From Policy Feedback to Self-Evolving Systems</a>
+            <span class="byline">T. Gao, <b>G. G. Wen</b>, H. Zhong, L. Lei, W. Su, Z. Deng.</span>
+          </p>
+          <div class="imprint">Preprint · 2026<small>arXiv:2611.00438</small></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="safety" class="research-topic" aria-labelledby="safety-heading">
+      <div class="topic-intro">
+        <div>
+          <h2 id="safety-heading">AI Safety</h2>
+          <p>As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give? I study the trade-off between detectability and diversity in text watermarking. OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.</p>
+        </div>
+        <figure hidden>
+          <svg viewBox="0 0 280 184" role="img" aria-label="Two equally likely key values favor different tokens, while the average token probabilities remain 40%, 35% and 25%."></svg>
+          <figcaption>Text watermarking<button type="button" aria-label="Pause animation"></button></figcaption>
+        </figure>
+      </div>
+      <ul class="paper-list">
+        <li id="paper-grain">
+          <p>
+            <a href="https://arxiv.org/abs/2612.12290">textGrain: Entropy-Calibrated Watermarking for Language Model Text</a>
+            <span class="byline">X. Li, <b>G. Wen</b>, X. Chen, Q. Long, J. Bai, A. Jain, F. Joly, M. Lam, V. Snyder-Graf, Q. Song, M. Zhu, W. Su.</span>
+            <span class="paper-notes"><a href="https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf">Earlier technical report</a> accompanying <a href="https://openai.com/index/eu-text-provenance/">OpenAI's October 5, 2026 announcement</a></span>
+          </p>
+          <div class="imprint">Preprint · 2026<small>arXiv:2612.12290</small></div>
+        </li>
+        <li id="paper-collisions">
+          <p>
+            <a href="https://arxiv.org/abs/2510.22007">Optimal Detection for Language Watermarks with Pseudorandom Collision</a>
+            <span class="byline">T. Tony Cai<sup>**</sup>, X. Li<sup>**</sup>, Q. Long<sup>**</sup>, W. J. Su<sup>**</sup>, <b>G. G. Wen</b><sup>**</sup>.</span>
+          </p>
+          <div class="imprint">Preprint · 2025<small>arXiv:2510.22007</small></div>
+        </li>
+        <li id="paper-hybrid">
+          <p>
+            <a href="https://arxiv.org/abs/2506.22343">Optimal Estimation of Watermark Proportions in Hybrid AI-Human Texts</a>
+            <span class="byline">X. Li, <b>G. Wen</b>, W. He, J. Wu, Q. Long, W. J. Su.</span>
+            <span class="paper-notes">arXiv:2506.22343</span>
+          </p>
+          <div class="imprint">Journal of the American Statistical Association<small>Minor revision · 2025</small></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="collaboration" class="research-topic" aria-labelledby="collaboration-heading">
+      <div class="topic-intro">
+        <div>
+          <h2 id="collaboration-heading">Mechanism Design &amp; Human–AI Collaboration</h2>
+          <p>As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up? I study how people and AI can develop research questions together, and how to design peer review mechanisms that encourage authors to report their own assessments honestly.</p>
+        </div>
+        <figure hidden>
+          <svg viewBox="0 0 280 184" role="img" aria-label="An author ranks A above B above C. Review scores of 7, 9 and 6 become 8, 8 and 6, respecting that order with the smallest squared adjustment."></svg>
+          <figcaption>Isotonic score adjustment<button type="button" aria-label="Pause animation"></button></figcaption>
+        </figure>
+      </div>
+      <ul class="paper-list">
+        <li id="paper-prize">
+          <p>
+            <a href="https://www.jmlr.org/papers/v27/26-0182.html">Recommending Best Paper Awards for ML/AI Conferences via the Isotonic Mechanism</a>
+            <span class="byline"><b>G. G. Wen</b>, B. Su, N. Collina, Z. Deng, W. Su.</span>
+            <span class="paper-notes"><a href="https://arxiv.org/abs/2601.15249">arXiv</a></span>
+          </p>
+          <div class="imprint"><abbr title="Journal of Machine Learning Research">JMLR</abbr> · 2026<small>27(265), 1–42</small></div>
+        </li>
+        <li id="paper-rank">
+          <p>
+            <a href="https://doi.org/10.1038/s43588-026-01039-0">Self-rankings as a predictor of scientific impact beyond peer review</a>
+            <span class="byline">B. Su, N. Collina, <b>G. Wen</b>, D. Li, K. Cho, J. Fan, B. Zhao, W. Su.</span>
+          </p>
+          <div class="imprint">Nature Computational Science<small>6, 939–944 · 2026</small></div>
+        </li>
+        <li id="paper-after">
+          <p>
+            <a href="https://after42.org/research/can-ai-propose-interesting-research-questions/">Can AI Propose Interesting Research Questions?</a>
+            <span class="byline"><strong>Core team:</strong> Fan Nie, Zihao Wang, Kaiyue Wen, <b>Garrett Wen</b>, Zhaozi Wang, Hai-Yang Wang, Denny Wu, Theodor Misiakiewicz, Joan Bruna, James Zou, Andrea Montanari, Percy Liang. <br><strong>Contributors:</strong> Shuangping Li, Puheng Li, Rui Sun, Renyuan Ma, Sheng Xu, Yiran Zhang, Hugo Latourelle-Vigeant, Ruixiao Wang, Linjun Zhang, Yijun Dong, Mingwei Yang, Alberto Bietti, Anupam Gupta, Tianhao Wang, Theo McKenzie, Shuzhe Zeng, Yanbei Chen, Alexander Philippov, Elias Roland Most, Xiang Li, Juno Kim.</span>
+          </p>
+          <div class="imprint"><a href="https://after42.org/">After42</a> · 2026<small>Research blog</small></div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="earlier-work">
+      <p><strong>Earlier work</strong></p>
+      <ul class="paper-list">
+        <li id="paper-periodic">
+          <p>
+            <a href="https://doi.org/10.1109/ICDE53745.2022.00012">PeriodicSketch: Finding Periodic Items in Data Streams</a>
+            <span class="byline">Z. Fan, Y. Zhang, T. Yang, M. Yan, <b>G. Wen</b>, Y. Wu, H. Li, B. Cui.</span>
+          </p>
+          <div class="imprint"><abbr title="2022 IEEE 38th International Conference on Data Engineering">ICDE</abbr> · 2022<small>96–109</small></div>
+        </li>
+        <li id="paper-bloom">
+          <p>
+            <a href="https://doi.org/10.1109/TKDE.2022.3200045">On the Evolutionary of Bloom Filter False Positives — An Information Theoretical Approach to Optimizing Bloom Filter Parameters</a>
+            <span class="byline"><b>G. Wen</b><sup>*</sup>, Z. Fan<sup>*</sup>, Z. Huang, Y. Zhou, Q. Fu, T. Yang, A. X. Liu, B. Cui.</span>
+          </p>
+          <div class="imprint"><abbr title="IEEE Transactions on Knowledge and Data Engineering">IEEE TKDE</abbr> · 2023<small>35(7), 7316–7327</small></div>
+        </li>
+      </ul>
+    </div>
+    <p class="author-key">
+      <sup>*</sup> Equal contribution; Gang Wen is listed first among the two co-first authors of the TKDE paper.
+      <sup>**</sup> Alphabetical order.
+      <a href="https://scholar.google.com/citations?user=B0SGjmwAAAAJ&amp;hl=en">Google Scholar profile</a>
     </p>
-
-    <h2>Conference and workshop papers</h2>
-    <ul class="paper-list">
-      <li>
-        <p>
-          <a href="https://openreview.net/forum?id=Evc3M1OkuC">On fast hyperparameter transfer under fixed and diverging time horizons</a>.
-          G. Wen, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.
-          Accepted at the <span class="venue">International Conference on Learning Representations (ICLR)</span> (2027).
-          <a href="https://arxiv.org/abs/2612.01449">Full version</a>.
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://openreview.net/forum?id=WMHm9bkItE">Fast Learning Rate Transfer for Gradient Descent in Sketched Linear Regression</a>.
-          G. Wen, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.
-          <span class="venue">ICML Workshop on High-Dimensional Learning Dynamics (HiLD)</span>,
-          <span class="tag">spotlight</span> (2026). Preliminary version of <em>On fast hyperparameter transfer across width and training horizon</em>.
-      </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://doi.org/10.1109/ICDE53745.2022.00012">PeriodicSketch: Finding Periodic Items in Data Streams</a>.
-          Z. Fan, Y. Zhang, T. Yang, M. Yan, G. Wen, Y. Wu, H. Li, B. Cui.
-          <span class="venue">2022 IEEE 38th International Conference on Data Engineering (ICDE)</span>,
-          96–109 (2022).
-        </p>
-      </li>
-    </ul>
-
-    <h2>Journal papers</h2>
-    <ul class="paper-list">
-      <li>
-        <p>
-          <a href="https://www.jmlr.org/papers/v27/26-0182.html">Recommending Best Paper Awards for ML/AI Conferences via the Isotonic Mechanism</a>.
-          G. G. Wen, B. Su, N. Collina, Z. Deng, W. Su.
-          <span class="venue">Journal of Machine Learning Research</span>, 27(265), 1–42 (2026). <a href="https://arxiv.org/abs/2601.15249">arXiv</a>.
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://doi.org/10.1038/s43588-026-01039-0">Self-rankings as a predictor of scientific impact beyond peer review</a>.
-          B. Su, N. Collina, G. Wen, D. Li, K. Cho, J. Fan, B. Zhao, W. Su.
-          <span class="venue">Nature Computational Science</span>, 6, 939–944 (2026).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://doi.org/10.1109/TKDE.2022.3200045">On the Evolutionary of Bloom Filter False Positives — An Information Theoretical Approach to Optimizing Bloom Filter Parameters</a>.
-          G. Wen<sup>*</sup>, Z. Fan<sup>*</sup>, Z. Huang, Y. Zhou, Q. Fu,
-          T. Yang, A. X. Liu, B. Cui.
-          <span class="venue">IEEE Transactions on Knowledge and Data Engineering</span>,
-          35(7), 7316–7327 (2023).
-        </p>
-      </li>
-    </ul>
-
-    <h2>Research articles</h2>
-    <ul class="paper-list">
-      <li>
-        <p>
-          <a href="https://after42.org/research/can-ai-propose-interesting-research-questions/">Can AI Propose Interesting Research Questions?</a>
-          <br><strong>Core team:</strong> Fan Nie, Zihao Wang, Kaiyue Wen, Garrett Wen, Zhaozi Wang, Hai-Yang Wang, Denny Wu, Theodor Misiakiewicz, Joan Bruna, James Zou, Andrea Montanari, Percy Liang.
-          <br><strong>Contributors:</strong> Shuangping Li, Puheng Li, Rui Sun, Renyuan Ma, Sheng Xu, Yiran Zhang, Hugo Latourelle-Vigeant, Ruixiao Wang, Linjun Zhang, Yijun Dong, Mingwei Yang, Alberto Bietti, Anupam Gupta, Tianhao Wang, Theo McKenzie, Shuzhe Zeng, Yanbei Chen, Alexander Philippov, Elias Roland Most, Xiang Li, Juno Kim.<br>
-          Research blog, <a href="https://after42.org/">After42</a> (2026).
-        </p>
-      </li>
-    </ul>
-
-    <h2>Preprints and technical reports</h2>
-    <ul class="paper-list">
-      <li>
-        <p>
-          <a class="paper-title" href="https://arxiv.org/abs/2611.00438">Inference under Performativity: From Policy Feedback to Self-Evolving Systems</a>.
-          T. Gao, G. G. Wen, H. Zhong, L. Lei, W. Su, Z. Deng.
-          Preprint, arXiv:2611.00438 (2026).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2612.12290">textGrain: Entropy-Calibrated Watermarking for Language Model Text</a>.
-          X. Li, G. Wen, X. Chen, Q. Long, J. Bai, A. Jain, F. Joly, M. Lam, V. Snyder-Graf, Q. Song, M. Zhu, W. Su.
-          <a href="https://cdn.openai.com/pdf/e9508624-d767-41b6-a26d-e34ca798ada6/textgrain-entropy-calibrated-watermarking-for-language-model-text.pdf">Earlier technical report</a> accompanying <a href="https://openai.com/index/eu-text-provenance/">OpenAI's October 5, 2026 announcement</a> (2026).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2612.01449">On fast hyperparameter transfer across width and training horizon</a>.
-          G. G. Wen, A. Bietti, N. Ghosh, T. Misiakiewicz, D. Wu.
-          Preprint (2026). <a href="https://arxiv.org/abs/2612.01449">arXiv:2612.01449 (full version)</a>. A <a href="https://openreview.net/forum?id=Evc3M1OkuC">partial version</a> was accepted at <span class="venue">ICLR 2027</span>.
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2506.22343">Optimal Estimation of Watermark Proportions in Hybrid AI-Human Texts</a>.
-          X. Li, G. Wen, W. He, J. Wu, Q. Long, W. J. Su.
-          Minor revision at <span class="venue">Journal of the American Statistical Association</span>; arXiv:2506.22343 (2025).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2608.10184">The sharp SAT/UNSAT phase transition in random ellipsoid fitting</a>.
-          T. Misiakiewicz<sup>**</sup>, G. G. Wen<sup>**</sup>.
-          Submitted to <span class="venue">The Annals of Probability</span>; arXiv:2608.10184 (2026).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2607.10102">Dynamical mean-field limit and replica-symmetric free energy for the orthogonally-invariant SK model</a>.
-          Z. Fan<sup>**</sup>, T. Misiakiewicz<sup>**</sup>, L. Wang<sup>**</sup>,
-          G. G. Wen<sup>**</sup>. Submitted to <span class="venue">The Annals of Probability</span>; arXiv:2607.10102 (2026).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2512.03325">When does Gaussian equivalence fail and how to fix it: Non-universal behavior of random features with quadratic scaling</a>.
-          G. G. Wen, H. Hu, Y. M. Lu, Z. Fan, T. Misiakiewicz.
-          Submitted to <span class="venue">Mathematical Statistics and Learning</span>; arXiv:2512.03325 (2025).
-        </p>
-      </li>
-      <li>
-        <p>
-          <a href="https://arxiv.org/abs/2510.22007">Optimal Detection for Language Watermarks with Pseudorandom Collision</a>.
-          T. Tony Cai<sup>**</sup>, X. Li<sup>**</sup>, Q. Long<sup>**</sup>,
-          W. J. Su<sup>**</sup>, G. G. Wen<sup>**</sup>.
-          arXiv:2510.22007 (2025).
-        </p>
-      </li>
-    </ul>
 
     <footer class="footer">
       <p>Last updated: December 28, 2026.</p>

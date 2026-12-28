@@ -4,8 +4,8 @@ export default {
     {
       "color": "#2259a2",
       "name": "AI Theory & High-Dimensional Probability|AI 理论与高维概率",
-      "q": "How does dimension change what we can predict?|维数增大时，哪些规律变得可以预测？",
-      "txt": "I study when learning rates tuned on small models transfer to larger ones and when Gaussian approximations fail to predict the errors of fitted models. I also study statistical inference when predictions influence future observations. In high-dimensional probability, I study spin dynamics, free energy and the geometry of random points.|我研究在小模型上调好的学习率何时能迁移到大模型，以及高斯近似何时无法预测模型拟合后的误差。我也研究预测会影响后续观察数据时的统计推断。在高维概率方面，我研究自旋动力学、自由能和随机点的几何性质。",
+      "q": "Why does AI theory need high-dimensional probability?|为什么研究 AI 理论需要高维概率？",
+      "txt": "Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns?\n\nI use high-dimensional probability and statistics to study learning mechanisms that we can miss if we hold the dimension fixed or take the infinite-width limit first.|现代 AI 系统本身就是高维的。在实际训练中，模型规模、样本量和训练时间往往一起增长。它们的相对增长速度如何影响模型学到的内容？\n\n我用高维概率和高维统计研究在固定维数或先取无限宽极限时可能被忽略的学习机制。",
       "ids": [
         "transfer",
         "iclr",
@@ -15,31 +15,31 @@ export default {
         "ellipsoids",
         "feedback"
       ],
-      "brief": "Learning rates across model scales, non-universality of ERM, spin dynamics and random ellipsoid fitting.|跨规模学习率迁移、ERM 的非普适性、自旋动力学与随机椭球拟合。"
+      "brief": "Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns?|现代 AI 系统本身就是高维的。在实际训练中，模型规模、样本量和训练时间往往一起增长。它们的相对增长速度如何影响模型学到的内容？"
     },
     {
       "color": "#ac4532",
       "name": "AI Safety|AI 安全",
-      "q": "How can we trace the origin of AI-generated text?|怎样追溯 AI 生成文本的来源？",
-      "txt": "My work on text watermarking includes textGrain, which OpenAI uses for eligible ChatGPT and Codex text outputs in the EU. I also study how repeated contexts affect detection and how much of a mixed document is watermarked.|我参与研发的 textGrain 已由 OpenAI 用于欧盟范围内符合条件的 ChatGPT 和 Codex 文本输出。我也研究重复语境如何影响水印检测，以及如何估计混合来源文本中带水印的内容比例。",
+      "q": "How can we tell where a text came from?|我们如何判断文本的来源？",
+      "txt": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?\n\nI study the trade-off between detectability and diversity in text watermarking. OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？\n\n我研究文本水印的可检测性与生成多样性之间的权衡。我们研发的 textGrain 已由 OpenAI 用于欧盟范围内符合条件的 ChatGPT 和 Codex 文本输出。",
       "ids": [
         "grain",
         "collisions",
         "hybrid"
       ],
-      "brief": "From textGrain in ChatGPT and Codex to detecting watermarks in repeated or mixed-source text.|从 ChatGPT 和 Codex 中采用的 textGrain 到重复语境和混合来源文本中的水印检测。"
+      "brief": "As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give?|随着 AI 能力的提升，一段文字出自谁手变得更难判断。在科研和教育中，我们如何在不限制语言模型回答多样性的前提下，追溯文本来源？"
     },
     {
       "color": "#926018",
       "name": "Mechanism Design & Human–AI Collaboration|机制设计与人机协作",
-      "q": "How do we judge a research question or a paper?|怎样判断一个研究问题或一篇论文的价值？",
-      "txt": "After42 asks whether AI can propose questions worth pursuing. My work on peer review asks what authors know about their own papers and how to design mechanisms that encourage them to report it honestly.|After42 考察 AI 能否提出值得研究的问题。在同行评审中，我研究作者对自己论文的了解能提供哪些额外信息，以及怎样设计机制鼓励作者如实报告。",
+      "q": "How should we choose research questions and evaluate the answers?|我们如何选择研究问题、评价研究成果？",
+      "txt": "As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up?\n\nI study how people and AI can develop research questions together, and how to design peer review mechanisms that encourage authors to report their own assessments honestly.|当 AI 让求解难题变得更容易，判断哪些问题值得研究就更重要了。与此同时，论文数量不断增长，同行评审如何跟上？\n\n我研究人和 AI 如何共同提出并改进研究问题，以及如何设计评审机制，鼓励作者如实报告自己对所做工作的判断。",
       "ids": [
         "prize",
         "rank",
         "after"
       ],
-      "brief": "Authors’ rankings, best paper awards and expert evaluation of AI-generated research questions.|作者自排序、最佳论文评选，以及专家如何评价 AI 提出的研究问题。"
+      "brief": "As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up?|当 AI 让求解难题变得更容易，判断哪些问题值得研究就更重要了。与此同时，论文数量不断增长，同行评审如何跟上？"
     },
     {
       "name": "Earlier work: Data Structures|早期工作：数据结构",
