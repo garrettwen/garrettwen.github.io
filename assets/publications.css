@@ -40,14 +40,19 @@
   color: var(--topic);
   margin: 0;
 }
-.topic-intro figure svg {
+.topic-intro figure a {
+  display: block;
+  position: relative;
+  cursor: zoom-in;
+  border: 0;
+  text-decoration: none;
+}
+.topic-intro figure img {
   display: block;
   width: 100%;
   height: auto;
-  font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  fill: #495969;
-  font-variant-numeric: tabular-nums;
 }
+.topic-intro button[hidden] { display: none; }
 .topic-intro figcaption {
   display: flex;
   align-items: center;

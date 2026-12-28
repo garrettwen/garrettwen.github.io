@@ -9,8 +9,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="jemdoc.css?v=20261228b">
-  <link rel="stylesheet" href="assets/publications.css?v=20261228k">
-  <script type="module" src="assets/topic-figures.js?v=20261228e"></script>
+  <link rel="stylesheet" href="assets/publications.css?v=20261228m">
+  <script type="module" src="assets/topic-figures.js?v=20261228m"></script>
   <script type="module" src="assets/paper-groups.js?v=20261228j"></script>
   <title>Publications — Garrett G. Wen</title>
   <link rel="preload" href="assets/research-map.css?v=20261228c" as="style">
@@ -64,9 +64,11 @@
       <div class="topic-intro">
         <h2 id="theory-heading">AI Theory &amp; <span>High-Dimensional</span> Probability</h2>
         <p>Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns? I use high-dimensional probability and statistics to study learning mechanisms that we can miss if we hold the dimension fixed or take the infinite-width limit first.</p>
-        <figure hidden>
-          <svg viewBox="0 0 280 184" role="img" aria-label="The loss-minimizing learning rate stays close across four compute budgets in a noiseless online SGD example (Figure 1c)."></svg>
-          <figcaption>Hyperparameter transfer<button type="button" aria-label="Pause animation"></button></figcaption>
+        <figure>
+          <a href="assets/topic-theory.gif" target="_blank" rel="noopener" title="Open animation in a new tab">
+            <img src="assets/topic-theory.png" alt="In this example the small and large balls represent models of different sizes. The same learning rate misses the minimum for the large model. Rescaling it for the training horizon reaches the minimum." width="640" height="440" decoding="async" loading="lazy">
+          </a>
+          <figcaption>When do learning rates transfer?<button type="button" aria-label="Play animation" hidden></button></figcaption>
         </figure>
       </div>
       <details class="paper-group">
@@ -135,9 +137,11 @@
       <div class="topic-intro">
         <h2 id="safety-heading">AI Safety</h2>
         <p>As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give? What can we reliably infer about the role of AI in a document, especially when people and AI write together? OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.</p>
-        <figure hidden>
-          <svg viewBox="0 0 280 184" role="img" aria-label="Two equally likely key values favor different tokens, while the average token probabilities remain 40%, 35% and 25%."></svg>
-          <figcaption>Text watermarking<button type="button" aria-label="Pause animation"></button></figcaption>
+        <figure>
+          <a href="assets/topic-safety.gif" target="_blank" rel="noopener" title="Open animation in a new tab">
+            <img src="assets/topic-safety.png" alt="A person and an AI write one passage. In this simulation, watermark signals narrow the range of plausible AI contributions without identifying who wrote each word." width="640" height="440" decoding="async" loading="lazy">
+          </a>
+          <figcaption>Tracing the origins of a text<button type="button" aria-label="Play animation" hidden></button></figcaption>
         </figure>
       </div>
       <details class="paper-group">
@@ -175,9 +179,11 @@
       <div class="topic-intro">
         <h2 id="collaboration-heading">Mechanism Design &amp; Human–AI Collaboration</h2>
         <p>As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up? I study how people and AI can develop research questions together, and how to design peer review mechanisms that encourage authors to report their own assessments honestly.</p>
-        <figure hidden>
-          <svg viewBox="0 0 280 184" role="img" aria-label="An author ranks A above B above C. Review scores of 7, 9 and 6 become 8, 8 and 6, respecting that order with the smallest squared adjustment."></svg>
-          <figcaption>Isotonic score adjustment<button type="button" aria-label="Pause animation"></button></figcaption>
+        <figure>
+          <a href="assets/topic-collaboration.gif" target="_blank" rel="noopener" title="Open animation in a new tab">
+            <img src="assets/topic-collaboration.png" alt="Experts found 45 of 135 AI-proposed research questions interesting. In a separate example, one author ranks three papers. The ranking affects the adjusted review scores and which paper is nominated." width="640" height="440" decoding="async" loading="lazy">
+          </a>
+          <figcaption>Which work stands out?<button type="button" aria-label="Play animation" hidden></button></figcaption>
         </figure>
       </div>
       <details class="paper-group">
