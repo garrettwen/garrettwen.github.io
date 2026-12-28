@@ -2,29 +2,40 @@
 #theory { --topic: #225593; }
 #safety { --topic: #a03f2c; }
 #collaboration { --topic: #865811; }
-.research-topic { scroll-margin-top: 24px; }
-.topic-intro {
-  display: flex;
-  align-items: center;
-  gap: clamp(22px, 3vw, 42px);
-  margin: 54px 0 28px;
+.research-topic {
+  scroll-margin-top: 24px;
+  margin: 64px 0 0;
 }
-#theory .topic-intro { margin-top: 38px; }
+#theory { margin-top: 0; }
+
+.topic-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(244px, 36%);
+  column-gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+  margin: 0 -22px;
+  padding: 21px 22px 22px;
+  border-top: 2px solid var(--topic);
+  background: linear-gradient(105deg, color-mix(in srgb, var(--topic) 5%, white), white 72%);
+}
+.topic-intro:has(figure[hidden]) { grid-template-columns: 1fr; }
 .topic-intro h2 {
-  margin: 0 0 15px;
+  grid-column: 1 / -1;
+  margin: 0 0 14px;
   padding: 0;
   border: none;
   color: var(--topic);
-  font-size: clamp(1.48rem, 2.2vw, 1.72rem);
+  font-size: clamp(1.53rem, 2.4vw, 1.88rem);
+  line-height: 1.14;
+  letter-spacing: -.022em;
   text-wrap: balance;
 }
 .topic-intro h2 span { white-space: nowrap; }
 .topic-intro h2::after, .paper-list > li::before { content: none; }
 .topic-intro p { margin: 0; text-wrap: pretty; line-height: 1.57; }
 .topic-intro figure {
-  flex: 0 0 32%;
-  min-width: 218px;
-  max-width: 286px;
+  width: 100%;
+  min-width: 0;
   color: var(--topic);
   margin: 0;
 }
@@ -80,6 +91,7 @@
   line-height: 1.39;
 }
 .paper-list > li > p { text-wrap: balance; }
+.research-topic .paper-list li:last-child { border-bottom: 0; }
 .paper-list > li > p > a:first-child { font-size: 1.085rem; }
 .paper-list > li > p > a:first-child:hover { color: var(--topic, var(--navy)); }
 .byline, .paper-notes, .imprint small {
@@ -107,8 +119,14 @@
 .author-key { margin: 22px 0 0; }
 .author-key a { white-space: nowrap; }
 @media (max-width: 760px) {
-  .topic-intro { flex-direction: column; gap: 18px; }
-  .topic-intro figure { flex: auto; width: min(100%, 276px); min-width: 0; }
+  .topic-intro {
+    grid-template-columns: 1fr;
+    margin: 0 -10px;
+    padding: 18px 10px 12px;
+    background: linear-gradient(color-mix(in srgb, var(--topic) 5%, white), white 62%);
+  }
+  .research-topic { margin-top: 46px; }
+  .topic-intro figure { width: min(100%, 336px); margin: 18px auto 0; }
   .paper-list > li { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .imprint { text-align: left; text-wrap: wrap; }
   .imprint small { display: inline; }

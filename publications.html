@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="jemdoc.css?v=20261228b">
-  <link rel="stylesheet" href="assets/publications.css?v=20261228e">
+  <link rel="stylesheet" href="assets/publications.css?v=20261228f">
   <script type="module" src="assets/topic-figures.js?v=20261228e"></script>
   <title>Publications — Garrett G. Wen</title>
   <link rel="preload" href="assets/research-map.css?v=20261228c" as="style">
@@ -47,20 +47,18 @@
   <main id="layout-content">
     <div id="toptitle" class="with-map">
       <h1>Publications</h1>
-      <button class="map-toggle" type="button" aria-expanded="true" aria-controls="research-map" hidden>
+      <button class="map-toggle" type="button" aria-expanded="false" aria-controls="research-map" hidden>
         <span>Research Map</span>
         <svg class="map-arrow" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
           <path d="M13 7.75v10.5m-4.5-4.5 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </div>
-    <div id="research-map" role="region" aria-label="Research map"></div>
+    <div id="research-map" hidden role="region" aria-label="Research map"></div>
     <section id="theory" class="research-topic" aria-labelledby="theory-heading">
       <div class="topic-intro">
-        <div>
-          <h2 id="theory-heading">AI Theory &amp; <span>High-Dimensional</span> Probability</h2>
-          <p>Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns? I use high-dimensional probability and statistics to study learning mechanisms that we can miss if we hold the dimension fixed or take the infinite-width limit first.</p>
-        </div>
+        <h2 id="theory-heading">AI Theory &amp; <span>High-Dimensional</span> Probability</h2>
+        <p>Modern AI systems are intrinsically high-dimensional. In practice, model size, sample size and training time often grow together. How do their relative rates of growth affect what a model learns? I use high-dimensional probability and statistics to study learning mechanisms that we can miss if we hold the dimension fixed or take the infinite-width limit first.</p>
         <figure hidden>
           <svg viewBox="0 0 280 184" role="img" aria-label="The loss-minimizing learning rate stays close across four compute budgets in a noiseless online SGD example (Figure 1c)."></svg>
           <figcaption>Hyperparameter transfer<button type="button" aria-label="Pause animation"></button></figcaption>
@@ -127,10 +125,8 @@
 
     <section id="safety" class="research-topic" aria-labelledby="safety-heading">
       <div class="topic-intro">
-        <div>
-          <h2 id="safety-heading">AI Safety</h2>
-          <p>As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give? I study the trade-off between detectability and diversity in text watermarking. OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.</p>
-        </div>
+        <h2 id="safety-heading">AI Safety</h2>
+        <p>As AI systems become more capable, it gets harder to tell who or what wrote a passage. In science and education, how can we establish the provenance of a text without limiting the variety of responses a language model can give? I study the trade-off between detectability and diversity in text watermarking. OpenAI uses our watermark, textGrain, for eligible ChatGPT and Codex text outputs in the EU.</p>
         <figure hidden>
           <svg viewBox="0 0 280 184" role="img" aria-label="Two equally likely key values favor different tokens, while the average token probabilities remain 40%, 35% and 25%."></svg>
           <figcaption>Text watermarking<button type="button" aria-label="Pause animation"></button></figcaption>
@@ -165,10 +161,8 @@
 
     <section id="collaboration" class="research-topic" aria-labelledby="collaboration-heading">
       <div class="topic-intro">
-        <div>
-          <h2 id="collaboration-heading">Mechanism Design &amp; Human–AI Collaboration</h2>
-          <p>As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up? I study how people and AI can develop research questions together, and how to design peer review mechanisms that encourage authors to report their own assessments honestly.</p>
-        </div>
+        <h2 id="collaboration-heading">Mechanism Design &amp; Human–AI Collaboration</h2>
+        <p>As AI makes it easier to solve difficult problems, deciding which questions are worth asking becomes more important. And as the number of papers grows, how can peer review keep up? I study how people and AI can develop research questions together, and how to design peer review mechanisms that encourage authors to report their own assessments honestly.</p>
         <figure hidden>
           <svg viewBox="0 0 280 184" role="img" aria-label="An author ranks A above B above C. Review scores of 7, 9 and 6 become 8, 8 and 6, respecting that order with the smallest squared adjustment."></svg>
           <figcaption>Isotonic score adjustment<button type="button" aria-label="Pause animation"></button></figcaption>
