@@ -10,7 +10,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="jemdoc.css?v=20261228b">
   <title>Publications — Garrett G. Wen</title>
-  <script type="module" src="assets/research-map.js?v=20261228c"></script>
+  <link rel="preload" href="assets/research-map.css?v=20261228c" as="style">
+  <script type="module" src="assets/research-map.js?v=20261228d"></script>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -44,14 +45,14 @@
   <main id="layout-content">
     <div id="toptitle" class="with-map">
       <h1>Publications</h1>
-      <button class="map-toggle" type="button" aria-expanded="false" aria-controls="research-map" hidden>
+      <button class="map-toggle" type="button" aria-expanded="true" aria-controls="research-map" hidden>
         <span>Research Map</span>
         <svg class="map-arrow" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
           <path d="M13 7.75v10.5m-4.5-4.5 4.5 4.5 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </button>
     </div>
-    <div id="research-map" role="region" aria-label="Research map" hidden></div>
+    <div id="research-map" role="region" aria-label="Research map"></div>
     <p>
       See also my
       <a href="https://scholar.google.com/citations?user=B0SGjmwAAAAJ&amp;hl=en">Google Scholar profile</a>.

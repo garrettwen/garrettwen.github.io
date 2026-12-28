@@ -148,6 +148,8 @@ window.addEventListener('resize',clearTip);window.addEventListener('scroll',clea
 
 function render(){
  clearTip()
+ compact=host.clientWidth<650
+ $('surface').classList.toggle('compact',compact)
  $('note').textContent=matchMedia('(hover: hover)').matches?L('Hover over a paper for a summary. Click for details.|悬停查看论文简介，点击阅读详情。'):L('Tap a paper for details.|点选论文查看详情。')
  graph()
 }
@@ -178,8 +180,6 @@ function toggle(){
   if(location.hash==='#research-map')history.replaceState(history.state,'',location.pathname+location.search)
   return
  }
- compact=host.clientWidth<650
- $('surface').classList.toggle('compact',compact)
  render()
  const top=trigger.getBoundingClientRect().top
  if(top<0 || host.getBoundingClientRect().bottom>innerHeight)
@@ -191,6 +191,8 @@ root.addEventListener('keydown',ev=>{
   toggle();trigger.focus({preventScroll:true})
  }
 })
+// Render the initially open map without scrolling past the page introduction.
+if(!host.hidden)render()
 trigger.hidden=false
 function revealLinkedMap() {
  if(location.hash !== '#research-map')return
